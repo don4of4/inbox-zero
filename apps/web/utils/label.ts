@@ -59,9 +59,9 @@ export const inboxZeroLabels = {
     messageListVisibility: messageVisibility.show,
   },
   expired: {
-    name: `${PARENT_LABEL}/Expired`,
+    name: "Expired",
     color: orange,
-    messageListVisibility: messageVisibility.hide,
+    messageListVisibility: messageVisibility.show,
   },
 } as const;
 
