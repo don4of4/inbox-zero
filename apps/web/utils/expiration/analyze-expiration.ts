@@ -238,7 +238,7 @@ export async function analyzeAndSetExpiration({
     logger.info("Set email expiration", {
       messageId: message.id,
       category,
-      expiresAt: result.expiresAt,
+      expiresAt: result.expiresAt?.toISOString(),
       reason: result.reason,
     });
   } else {
