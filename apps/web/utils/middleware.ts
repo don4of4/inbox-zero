@@ -63,7 +63,7 @@ function withMiddleware<T extends NextRequest>(
     const requestId = req.headers.get("x-request-id") || randomUUID();
     const baseLogger = createScopedLogger(scope || "api").with({
       requestId,
-      url: req.url,
+      url: getRequestPath(req),
     });
 
     const reqWithLogger = req as NextRequest & { logger?: Logger };
@@ -135,11 +135,11 @@ function withMiddleware<T extends NextRequest>(
         );
       }
 
-      const apiError = checkCommonErrors(error, req.url, reqLogger);
+      const apiError = checkCommonErrors(error, getRequestPath(req), reqLogger);
       if (apiError) {
         await logErrorToPosthog(
           "api",
-          req.url,
+          getRequestPath(req),
           apiError.type,
           "unknown",
           reqLogger,
@@ -178,7 +178,7 @@ function withMiddleware<T extends NextRequest>(
             : undefined,
         stack: error instanceof Error ? error.stack : undefined,
       });
-      captureException(error, { extra: { url: req.url } });
+      captureException(error, { extra: { url: getRequestPath(req) } });
 
       return NextResponse.json(
         { error: "An unexpected error occurred" },
@@ -464,13 +464,20 @@ function getLogger(req: NextRequest): Logger {
   return reqWithLogger.logger || logger;
 }
 
+// Query strings can carry secrets (webhook tokens, OAuth codes), so only the
+// path may reach logs and error trackers.
+function getRequestPath(req: NextRequest) {
+  // Not req.nextUrl: the auth middlewares pass on req.clone(), a plain Request.
+  return new URL(req.url).pathname;
+}
+
 function flushLogger(req: NextRequest) {
   const reqWithLogger = req as RequestWithLogger;
   if (reqWithLogger.logger) {
     const loggerToFlush = reqWithLogger.logger;
     after(async () => {
       await loggerToFlush.flush().catch((error) => {
-        captureException(error, { extra: { url: req.url } });
+        captureException(error, { extra: { url: getRequestPath(req) } });
       });
     });
   }
