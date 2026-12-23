@@ -1,6 +1,5 @@
 // based on: https://github.com/vercel/platforms/blob/main/lib/auth.ts
 
-import { sso } from "@better-auth/sso";
 import { createContact as createLoopsContact } from "@inboxzero/loops";
 import { createContact as createResendContact } from "@inboxzero/resend";
 import type { Account, AuthContext } from "better-auth";
@@ -57,13 +56,7 @@ export const betterAuthConfig = betterAuth({
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
-  plugins: [
-    nextCookies(),
-    sso({
-      disableImplicitSignUp: false,
-      organizationProvisioning: { disabled: true },
-    }),
-  ],
+  plugins: [nextCookies()],
   session: {
     modelName: "Session",
     fields: {
