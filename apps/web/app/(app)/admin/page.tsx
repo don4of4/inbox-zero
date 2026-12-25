@@ -7,7 +7,6 @@ import {
   AdminSyncStripe,
   AdminSyncStripeCustomers,
 } from "@/app/(app)/admin/AdminSyncStripe";
-import { RegisterSSOModal } from "@/app/(app)/admin/RegisterSSOModal";
 import { AdminHashEmail } from "@/app/(app)/admin/AdminHashEmail";
 import { GmailUrlConverter } from "@/app/(app)/admin/GmailUrlConverter";
 import { DebugLabels } from "@/app/(app)/admin/DebugLabels";
@@ -39,7 +38,6 @@ export default async function AdminPage() {
         <AdminHashEmail />
         <GmailUrlConverter />
         <DebugLabels />
-        <RegisterSSOModal />
 
         <div className="flex gap-2">
           <AdminSyncStripe />
