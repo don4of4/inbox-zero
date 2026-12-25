@@ -29,6 +29,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# deployment secrets kept next to the checkout
+deploy/secrets/
+
 # vercel
 .vercel
 

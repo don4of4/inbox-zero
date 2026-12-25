@@ -1,5 +1,6 @@
 import prisma from "@/utils/prisma";
 import { createEmailProvider } from "@/utils/email/provider";
+import { extractErrorInfo } from "@/utils/gmail/retry";
 import type { Logger } from "@/utils/logger";
 
 const BATCH_SIZE = 50; // Process in smaller batches to avoid timeouts
@@ -146,6 +147,19 @@ async function cleanupExpiredEmailsForAccount({
         reason: email.expirationReason,
       });
     } catch (error) {
+      // Retrying can never succeed once Gmail no longer has the thread, and
+      // enough such rows would fill the batch and block everything else.
+      if (isThreadGoneError(error)) {
+        await prisma.emailMessage.update({
+          where: { id: email.id },
+          data: { inbox: false, expiredAt: new Date() },
+        });
+        logger.warn("Expired email no longer exists, skipping", {
+          threadId: email.threadId,
+        });
+        continue;
+      }
+
       logger.error("Failed to archive expired email", {
         threadId: email.threadId,
         error,
@@ -155,4 +169,13 @@ async function cleanupExpiredEmailsForAccount({
   }
 
   return { archived, errors };
+}
+
+// withGmailRetry rejects with a wrapper that has no status, only the original
+// error, so the message has to be checked as well.
+function isThreadGoneError(error: unknown) {
+  const { status, errorMessage } = extractErrorInfo(error);
+  return (
+    status === 404 || errorMessage.includes("Requested entity was not found")
+  );
 }

@@ -28,7 +28,7 @@ export const POST = withError("google/webhook", async (request) => {
   }
 
   if (token !== env.GOOGLE_PUBSUB_VERIFICATION_TOKEN) {
-    logger.error("Invalid verification token", { token });
+    logger.error("Invalid verification token", { hasToken: !!token });
     return NextResponse.json(
       {
         message: "Invalid verification token",
