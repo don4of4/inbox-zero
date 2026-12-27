@@ -15,14 +15,14 @@
   "devDependencies": {
     "@biomejs/biome": "2.2.2",
     "@clack/prompts": "0.11.0",
-    "@turbo/gen": "2.6.2",
+    "@turbo/gen": "2.9.14",
     "commander": "14.0.2",
     "husky": "9.1.7",
     "lint-staged": "16.2.5",
     "prettier": "3.6.2",
     "tsconfig-paths": "^4.2.0",
     "tsx": "4.21.0",
-    "turbo": "2.6.3",
+    "turbo": "2.9.14",
     "ultracite": "5.3.3"
   },
   "packageManager": "pnpm@10.24.0",
@@ -36,16 +36,26 @@
   },
   "pnpm": {
     "overrides": {
+      "@ai-sdk/provider-utils@3.0.18": "3.0.28",
+      "@ai-sdk/provider-utils@3.0.19": "3.0.28",
+      "@babel/core@7.26.10": "7.29.6",
+      "@trpc/server@11": "11.8.0",
       "@types/react": "19.0.10",
       "@types/react-dom": "19.0.4",
       "deepmerge-ts@7": "8.0.2",
       "effect@3": "3.22.6",
       "fast-xml-parser@5": "5.12.1",
+      "next@15": "15.5.29",
       "parse5@7": "8.1.1",
       "parse5@8": "8.1.1",
+      "postcss-selector-parser@6": "6.1.6",
+      "postcss@8.4.31": "8.5.23",
+      "postcss@8.4.49": "8.5.23",
       "prismjs@1": "1.30.0",
       "sharp@0.34": "0.35.6",
+      "source-map-js@1": "^1.2.2",
       "undici@5": "6.29.2",
+      "vitest@3": "3.2.6",
       "ws@8": "8.23.4"
     }
   }
